@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  /* Light Theme — Warm Ivory & Gold */
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-elevated: #ece8df;
+  --text-primary: #17191d;
+  --text-secondary: #5c6470;
+  --border: #e0dbd0;
+  --accent: #b89552;
+  --accent-hover: #9f7e3f;
+}
+
+.dark {
+  /* Dark Theme — Deep Navy & Gold */
+  --bg: #0a1628;
+  --surface: #11223d;
+  --surface-elevated: #192e50;
+  --text-primary: #f4f1ea;
+  --text-secondary: #9fb0c7;
+  --border: #243b5e;
+  --accent: #c6a66b;
+  --accent-hover: #d8ba80;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+/* Smooth entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.65s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeUp 0.75s ease-out 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-fade-up-delay {
+    animation: none;
+  }
+}

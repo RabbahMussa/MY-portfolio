@@ -1,121 +1,61 @@
-import { ExternalLink, Code2, Sparkles } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { projects } from "../data/portfolioData";
 
 export default function ProjectsSection() {
-  const [featured, ...rest] = projects;
-
   return (
     <section
       id="projects"
-      className="border-t border-(--border) py-20 md:py-28"
+      className="border-t border-(--border) py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-(--accent)">
           Projects
         </p>
-        <h2 className="text-3xl font-semibold tracking-tight text-(--text-primary) sm:text-4xl">
-          Featured Work &amp; Labs
+        <h2 className="text-2xl font-semibold tracking-tight text-(--text-primary) sm:text-3xl lg:text-4xl">
+          Selected Work
         </h2>
 
-        {/* Featured Flagship Project Card */}
-        {featured && (
-          <article className="mt-10 rounded-2xl border border-(--accent)/40 bg-(--surface) p-7 md:p-9 transition-all hover:border-(--accent) hover:-translate-y-0.5">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-(--accent) px-3 py-1 text-xs font-semibold text-[#0A1628]">
-                <Sparkles size={12} />
-                Featured Project
-              </span>
-              <span className="rounded-full border border-(--border) bg-(--surface-elevated) px-3 py-1 text-xs font-medium text-(--text-secondary)">
-                {featured.status}
-              </span>
-            </div>
-
-            <h3 className="mt-5 text-2xl font-semibold text-(--text-primary) md:text-3xl">
-              {featured.title}
-            </h3>
-            <p className="mt-3 max-w-3xl text-base leading-relaxed text-(--text-secondary)">
-              {featured.summary}
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {featured.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-md bg-(--surface-elevated) px-3 py-1 text-xs font-medium text-(--text-primary)"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {(featured.githubUrl || featured.liveUrl) && (
-              <div className="mt-6 flex flex-wrap items-center gap-5 border-t border-(--border) pt-5">
-                {featured.githubUrl && (
-                  <a
-                    href={featured.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-(--text-primary) hover:text-(--accent) transition-colors"
-                  >
-                    <Code2 size={16} />
-                    View Code
-                  </a>
-                )}
-                {featured.liveUrl && (
-                  <a
-                    href={featured.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-(--accent) hover:underline"
-                  >
-                    <ExternalLink size={16} />
-                    Live Demo
-                  </a>
-                )}
-              </div>
-            )}
-          </article>
-        )}
-
-        {/* Secondary Projects Grid */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {rest.map((project) => (
+        <div className="mt-6 grid gap-4 sm:mt-8 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, index) => (
             <article
               key={project.title}
-              className="flex flex-col rounded-2xl border border-(--border) bg-(--surface) p-6 transition-all hover:border-(--accent)/60 hover:-translate-y-0.5"
+              style={{ animationDelay: `${index * 0.14}s` }}
+              className="animated-card flex flex-col rounded-xl border border-(--border) bg-(--surface) p-5"
             >
-              <span className="w-fit rounded-full border border-(--accent)/40 bg-(--accent)/10 px-3 py-1 text-xs font-medium text-(--accent)">
-                {project.status}
-              </span>
-              <h3 className="mt-4 text-xl font-semibold text-(--text-primary)">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-(--accent)">
+                  {project.category}
+                </span>
+                <span className="rounded-full border border-(--border) px-2 py-1 text-[10px] text-(--text-secondary)">
+                  {project.status}
+                </span>
+              </div>
+              <h3 className="mt-3 text-sm font-semibold text-(--text-primary)">
                 {project.title}
               </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-(--text-secondary)">
+              <p className="mt-1.5 flex-1 text-xs leading-relaxed text-(--text-secondary)">
                 {project.summary}
               </p>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {project.technologies.map((technology) => (
                   <span
-                    key={tech}
-                    className="rounded-md bg-(--surface-elevated) px-2.5 py-1 text-xs text-(--text-secondary)"
+                    key={technology}
+                    className="rounded-md bg-(--surface-elevated) px-2 py-1 text-[10px] text-(--text-primary)"
                   >
-                    {tech}
+                    {technology}
                   </span>
                 ))}
               </div>
-
               {(project.githubUrl || project.liveUrl) && (
-                <div className="mt-5 flex items-center gap-4 border-t border-(--border) pt-4">
+                <div className="mt-4 flex gap-2 border-t border-(--border) pt-3">
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-(--text-primary) hover:text-(--accent) transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--accent)"
                     >
-                      <Code2 size={15} />
-                      View Code
+                      GitHub
                     </a>
                   )}
                   {project.liveUrl && (
@@ -123,10 +63,10 @@ export default function ProjectsSection() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-(--accent) hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-(--accent)"
                     >
-                      <ExternalLink size={15} />
-                      Live Demo
+                      <ExternalLink size={14} />
+                      Live
                     </a>
                   )}
                 </div>

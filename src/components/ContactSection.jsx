@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Mail, Code2, Phone, MessageCircle, Send } from "lucide-react";
-import { profile } from "../data/portfolioData";
+import profile from "../data/portfolioData";
 
 export default function ContactSection() {
   const [form, setForm] = useState({
@@ -12,7 +12,9 @@ export default function ContactSection() {
   const [status, setStatus] = useState({ type: "", text: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprbroz"; // Paste your Formspree URL here
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpprbroz";
+  const whatsappNumber = (profile.whatsapp || "").replace(/\D/g, "");
+  const whatsappHref = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -97,7 +99,7 @@ export default function ContactSection() {
               {profile.email && (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex items-center gap-3 break-all text-sm text-(--text-primary) hover:text-(--accent) transition-colors"
+                  className="flex items-center gap-3 break-all text-sm text-(--text-primary) transition-colors hover:text-(--accent)"
                 >
                   <Mail size={18} className="shrink-0 text-(--accent)" />
                   {profile.email}
@@ -108,18 +110,18 @@ export default function ContactSection() {
                   href={profile.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 text-sm text-(--text-primary) hover:text-(--accent) transition-colors"
+                  className="flex items-center gap-3 text-sm text-(--text-primary) transition-colors hover:text-(--accent)"
                 >
                   <Code2 size={18} className="shrink-0 text-(--accent)" />
                   GitHub Profile
                 </a>
               )}
-              {profile.whatsapp && (
+              {whatsappHref && (
                 <a
-                  href={profile.whatsapp}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-3 text-sm text-(--text-primary) hover:text-(--accent) transition-colors"
+                  className="flex items-center gap-3 text-sm text-(--text-primary) transition-colors hover:text-(--accent)"
                 >
                   <MessageCircle
                     size={18}
@@ -131,7 +133,7 @@ export default function ContactSection() {
               {profile.phone && (
                 <a
                   href={`tel:${profile.phone}`}
-                  className="flex items-center gap-3 text-sm text-(--text-primary) hover:text-(--accent) transition-colors"
+                  className="flex items-center gap-3 text-sm text-(--text-primary) transition-colors hover:text-(--accent)"
                 >
                   <Phone size={18} className="shrink-0 text-(--accent)" />
                   {profile.phone}
@@ -213,7 +215,7 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-(--accent) px-6 py-2.5 text-sm font-semibold text-[#0A1628] hover:bg-(--accent-hover) transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed sm:w-auto"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-(--accent) px-6 py-2.5 text-sm font-semibold text-[#0A1628] transition-colors hover:bg-(--accent-hover) disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               <Send size={15} />
               {isSubmitting ? "Sending..." : "Send Message"}

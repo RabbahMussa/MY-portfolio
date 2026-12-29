@@ -1,5 +1,5 @@
 import { ArrowUp } from "lucide-react";
-import { profile } from "../data/portfolioData";
+import profile from "../data/portfolioData";
 
 export default function SiteFooter() {
   return (
@@ -21,6 +21,12 @@ export default function SiteFooter() {
               className="hover:text-(--accent) transition-colors"
             >
               About
+            </a>
+            <a
+              href="#services"
+              className="hover:text-(--accent) transition-colors"
+            >
+              Services
             </a>
             <a
               href="#projects"

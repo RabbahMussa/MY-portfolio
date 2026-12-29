@@ -29,12 +29,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--bg);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  overflow-x: hidden;
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
@@ -46,7 +48,15 @@ h3 {
   font-family: var(--font-heading);
 }
 
-/* Smooth entrance animation */
+a,
+p,
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* Entrance animations */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -58,6 +68,29 @@ h3 {
   }
 }
 
+/* Gentle floating animation for the hero avatar */
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Crisp pop-in card reveal */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-fade-up {
   animation: fadeUp 0.65s ease-out both;
 }
@@ -66,12 +99,32 @@ h3 {
   animation: fadeUp 0.75s ease-out 0.15s both;
 }
 
+.animate-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.animated-card {
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.animated-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px -10px rgba(198, 166, 107, 0.25);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-fade-up,
-  .animate-fade-up-delay {
+  .animate-fade-up-delay,
+  .animate-float,
+  .animated-card {
     animation: none;
   }
 }

@@ -18,12 +18,65 @@ export const profile = {
   location: "Tanzania",
   email: "rabbahmussa1@gmail.com",
   github: "https://github.com/RabbahMussa",
-  avatar: "/profile.jpg", // Put your photo in my-portfolio/public/profile.jpg
+  avatar: "/profile.jpg",
   linkedin: "",
-  whatsapp: "",
-  phone: "",
+  whatsapp: "+255 777 085 057",
+  phone: "+255 777 085 057",
   cvUrl: "",
 };
+
+export default profile;
+
+export const services = [
+  {
+    title: "Windows Installation & Office Setup",
+    category: "Operating Systems",
+    summary:
+      "Clean installation, upgrades, driver configuration, and full software setup for personal laptops and office computers.",
+    highlights: [
+      "Windows 10 / 11 clean install & activation setup",
+      "Microsoft Office (Word, Excel, PowerPoint) package",
+      "Essential drivers, updates & system optimization",
+      "Data backup before formatting & basic troubleshooting",
+    ],
+  },
+  {
+    title: "Network Services & Wi-Fi",
+    category: "Networking",
+    summary:
+      "Reliable home and small-office networking, router configuration, and Wi-Fi troubleshooting for stable internet access.",
+    highlights: [
+      "Wi-Fi router setup, naming & strong password security",
+      "Network troubleshooting & slow-connection fixes",
+      "IP addressing, LAN setup & device connectivity",
+      "Guest network separation for safer access",
+    ],
+  },
+  {
+    title: "Web Development",
+    category: "Web & Software",
+    summary:
+      "Modern, responsive websites designed to look sharp on phones, tablets, and computers—built for portfolios, small businesses, and personal brands.",
+    highlights: [
+      "Responsive landing pages & portfolio websites",
+      "Dark & light mode support with clean UI",
+      "Contact form integration straight to your email",
+      "Deployment & live hosting setup with domain configuration",
+    ],
+  },
+  {
+    title: "Security Consultation",
+    category: "Cybersecurity",
+    summary:
+      "Practical guidance to help individuals and small businesses protect accounts, devices, and networks from common digital threats.",
+    highlights: [
+      "Device & Windows security hardening basics",
+      "Password hygiene & two-factor authentication (2FA) setup",
+      "Phishing & scam awareness guidance",
+      "Basic Wi-Fi & account privacy review",
+    ],
+  },
+];
 
 export const education = {
   degree: "Bachelor of Computer Science",
@@ -45,16 +98,18 @@ export const education = {
 export const projects = [
   {
     title: "Personal Portfolio Website",
-    status: "Completed",
+    status: "In Progress",
     category: "Web Development",
     summary:
       "Developing a personal professional portfolio website to present my academic background, cybersecurity interests, and upcoming projects with a responsive, accessible design and dark/light theme support.",
     technologies: ["React", "Vite", "Tailwind CSS"],
+    githubUrl: "https://github.com/RabbahMussa",
+    liveUrl: "",
   },
   {
     title: "Dinemeza",
     status: "Coming Soon",
-    category: "Web Sytem and Application(SAAs)",
+    category: "Web Application",
     summary:
       "An upcoming digital platform currently in planning and development. More details and a live preview will be published soon.",
     technologies: ["Coming Soon"],
@@ -89,6 +144,39 @@ export const sectors = [
   "International Organizations",
   "Telecommunications",
   "Private Businesses",
+];
+
+export const skillCategories = [
+  {
+    title: "Cybersecurity",
+    items: [
+      "Security Fundamentals",
+      "Network Security",
+      "Ethical Hacking",
+      "Digital Forensics",
+      "Security Operations",
+    ],
+  },
+  {
+    title: "Networking & Systems",
+    items: [
+      "Computer Networking",
+      "Windows",
+      "Linux",
+      "Operating Systems",
+      "Troubleshooting",
+    ],
+  },
+  {
+    title: "Software & Development",
+    items: [
+      "Programming",
+      "React",
+      "JavaScript",
+      "Databases",
+      "Software Engineering",
+    ],
+  },
 ];
 
 export const values = [

@@ -1,3 +1,4 @@
+import ProcessSection from "./components/ProcessSection";
 import { useEffect, useState } from "react";
 import SiteHeader from "./components/SiteHeader";
 import HeroSection from "./components/HeroSection";
@@ -45,6 +46,7 @@ export default function App() {
         <HeroSection />
         <AboutSection />
         <ServicesSection />
+        <ProcessSection />
         <ProjectsSection />
         <ContactSection />
       </main>

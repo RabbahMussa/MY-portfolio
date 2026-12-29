@@ -86,6 +86,7 @@ export const education = {
   coursework: [
     "Computer Science Fundamentals",
     "Programming",
+    "Web and Software Development",
     "Software Engineering",
     "Computer Networks",
     "Operating Systems",

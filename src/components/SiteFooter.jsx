@@ -1,57 +1,81 @@
-import { ArrowUp } from "lucide-react";
-import profile from "../data/portfolioData";
+const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Process", href: "#process" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-(--border) py-8 sm:py-10">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-6 px-4 text-sm text-(--text-secondary) sm:px-6 md:flex-row lg:px-8">
-        <div className="text-center md:text-left">
-          <p className="font-semibold text-(--text-primary)">{profile.name}</p>
-          <p className="text-xs text-(--accent)">{profile.role}</p>
-          <p className="mt-1 text-xs">{profile.tagline}</p>
+    <footer
+      style={{
+        backgroundColor: "var(--surface)",
+        borderTop: "1px solid var(--border)",
+        color: "var(--text-primary)",
+      }}
+      className="relative z-10 w-full"
+    >
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
+          {/* Left: Identity & Tagline */}
+          <div className="space-y-2.5 text-left">
+            <h3
+              style={{ color: "var(--text-primary)" }}
+              className="text-lg font-semibold tracking-tight sm:text-xl"
+            >
+              Rabbah Abdulwahid Mussa
+            </h3>
+            <p
+              style={{ color: "var(--accent)" }}
+              className="text-xs font-medium uppercase tracking-[0.2em]"
+            >
+              Aspiring Cybersecurity Professional
+            </p>
+            <p
+              style={{ color: "var(--text-secondary)" }}
+              className="max-w-md pt-1 text-sm leading-relaxed"
+            >
+              Securing information. Solving challenges. Growing through
+              technology.
+            </p>
+          </div>
+
+          {/* Right: Quick Links */}
+          <nav aria-label="Footer navigation">
+            <p
+              style={{ color: "var(--text-primary)" }}
+              className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]"
+            >
+              Quick Links
+            </p>
+            <ul className="grid grid-cols-2 gap-x-10 gap-y-2.5 sm:grid-cols-3">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    style={{ color: "var(--text-secondary)" }}
+                    className="text-sm transition-colors hover:text-(--accent)"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
-        <div className="flex flex-col items-center gap-3 md:items-end">
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
-            <a href="#home" className="hover:text-(--accent) transition-colors">
-              Home
-            </a>
-            <a
-              href="#about"
-              className="hover:text-(--accent) transition-colors"
-            >
-              About
-            </a>
-            <a
-              href="#services"
-              className="hover:text-(--accent) transition-colors"
-            >
-              Services
-            </a>
-            <a
-              href="#projects"
-              className="hover:text-(--accent) transition-colors"
-            >
-              Projects
-            </a>
-            <a
-              href="#contact"
-              className="hover:text-(--accent) transition-colors"
-            >
-              Contact
-            </a>
-            <a
-              href="#home"
-              aria-label="Back to top"
-              className="inline-flex items-center gap-1 rounded-md border border-(--border) bg-(--surface) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--accent) hover:text-(--accent) transition-colors"
-            >
-              <ArrowUp size={13} />
-              Top
-            </a>
-          </div>
-          <p className="text-center text-xs md:text-right">
-            &copy; {new Date().getFullYear()} {profile.name}. All rights
-            reserved.
+        <div
+          style={{ borderTop: "1px solid var(--border)" }}
+          className="mt-10 pt-6"
+        >
+          <p
+            style={{ color: "var(--text-secondary)" }}
+            className="text-center text-xs"
+          >
+            &copy; {new Date().getFullYear()} Rabbah Abdulwahid Mussa. All
+            rights reserved.
           </p>
         </div>
       </div>

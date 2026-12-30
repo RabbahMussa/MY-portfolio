@@ -61,7 +61,7 @@ export default function AboutSection() {
             {professionalValues.map(({ icon: Icon, title, description }) => (
               <article
                 key={title}
-                className="relative flex flex-col rounded-xl border border-(--border) bg-(--surface) p-6 transition-all duration-300 ease-out group-hover:scale-90 group-hover:opacity-25 group-hover:blur-[4px] hover:z-30 hover:-translate-y-4 hover:scale-115 hover:!opacity-100 hover:!blur-none hover:border-(--accent) hover:shadow-[0_25px_60px_-15px_rgba(198,166,107,0.35)]"
+                className="relative flex flex-col rounded-xl border border-(--border) bg-(--surface) p-6 transition-all duration-300 ease-out group-hover:scale-90 group-hover:opacity-25 group-hover:blur-xs hover:z-30 hover:-translate-y-4 hover:scale-115 hover:opacity-100! hover:blur-none! hover:border-(--accent) hover:shadow-[0_25px_60px_-15px_rgba(198,166,107,0.35)]"
               >
                 <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-(--surface-elevated) text-(--accent)">
                   <Icon size={20} />

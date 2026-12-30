@@ -45,7 +45,7 @@ export default function ServicesSection() {
               <article
                 key={service.title}
                 style={{ animationDelay: `${index * 0.14}s` }}
-                className="animated-card relative flex flex-col rounded-xl border border-(--border) bg-(--surface) p-5 transition-all duration-300 ease-out group-hover:scale-90 group-hover:opacity-25 group-hover:blur-[4px] hover:z-30 hover:-translate-y-4 hover:scale-115 hover:!opacity-100 hover:!blur-none hover:border-(--accent) hover:shadow-[0_25px_60px_-15px_rgba(198,166,107,0.35)]"
+                className="animated-card relative flex flex-col rounded-xl border border-(--border) bg-(--surface) p-5 transition-all duration-300 ease-out group-hover:scale-90 group-hover:opacity-25 group-hover:blur-xs hover:z-30 hover:-translate-y-4 hover:scale-115 hover:opacity-100! hover:blur-none! hover:border-(--accent) hover:shadow-[0_25px_60px_-15px_rgba(198,166,107,0.35)]"
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-(--surface-elevated) text-(--accent)">
